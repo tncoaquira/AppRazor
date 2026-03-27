@@ -1,0 +1,101 @@
+﻿@page
+@model PrivacyModel
+@{
+    ViewData["Title"] = "Privacy Policy";
+}
+<h1>@ViewData["Title"]</h1>
+
+<p>Use this page to detail your site's privacy policy.</p>
+
+
+<!-- Formulario de búsqueda -->
+<div>
+    <form method="get" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="filtro" 
+                   class="form-control" placeholder="Buscar por número o nombre..." />
+            <button type="submit" class="btn btn-primary">Buscar</button>
+            <a asp-page="./Index" class="btn btn-secondary">Limpiar</a>
+        </div>
+        <input type="hidden" name="pagina" value="1" />
+    </form>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createCuentaModal">Nueva Cuenta</button>
+</div>
+
+
+<!-- Tabla de datos -->
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Número Cuenta</th>
+                <th>Nombre</th>
+                <th>Saldo</th>
+                <th>Moneda</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+    </table>
+</div>
+
+
+<!-- MODAL PARA CREAR CUENTA -->
+<div class="modal fade" id="createCuentaModal" tabindex="-1" aria-labelledby="createCuentaModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="createCuentaModalLabel">
+                    <i class="fas fa-plus-circle"></i> Crear Nueva Cuenta
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="createCuentaForm" method="post" asp-page-handler="Create">
+                <div class="modal-body">
+                    <div id="createFormAlert" class="alert alert-danger d-none"></div>
+
+                    <div class="mb-3">
+                        <label for="NroCuenta" class="form-label">Número de Cuenta *</label>
+                        <input type="text" class="form-control" id="NroCuenta" name="NroCuenta"
+                               required maxlength="20" />
+                        <div class="invalid-feedback">El número de cuenta es requerido</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Nombre" class="form-label">Nombre del Titular *</label>
+                        <input type="text" class="form-control" id="Nombre" name="Nombre"
+                               required maxlength="100" />
+                        <div class="invalid-feedback">El nombre es requerido</div>
+                    </div>
+                    <div class="mb-3">
+                        <select class="form-select" id="Tipo" name="Tipo" required>
+                            <option value="" disabled selected>-- Seleccione un tipo de cuenta --</option>
+                            <option value="A">Cuenta de Ahorro</option>
+                            <option value="C">Cuenta Corriente</option>
+                        </select>
+                        <div class="invalid-feedback">El Tipo es requerido</div>
+                    </div>
+                    <div class="mb-3">
+                        <select class="form-select" id="Tipo" name="Tipo" required>
+                            <option value="" disabled selected>-- Seleccione la moneda --</option>
+                            <option value="BOB">Bolivianos</option>
+                            <option value="USD">Dolares</option>
+                        </select>
+                        <div class="invalid-feedback">La moneda es requerido</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="Saldo" class="form-label">Saldo Inicial</label>
+                        <input type="number" class="form-control" id="Saldo" name="Saldo"
+                               step="0.01" value="0" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btnGuardar">
+                        <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+                        Guardar Cuenta
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

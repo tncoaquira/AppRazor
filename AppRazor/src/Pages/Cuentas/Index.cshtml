@@ -1,0 +1,154 @@
+﻿@page
+@model AppRazor.Pages.Cuentas.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Product List</h1>
+<div class="flex-row">
+    <form method="get">
+        <div class="form-group">
+            <div class="input-group">
+                <input type="search" class="form-control" asp-for="Filtro" />
+                <span class="input-group-btn">
+                    <button class="btn btn-default">
+                        Buscar
+                    </button>
+                    <a asp-page="./Index" class="btn btn-secondary">Limpiar</a>
+                </span>
+            </div>
+        </div>
+    </form>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createCuentaModal">Nueva Cuenta</button>
+</div>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th scope="col">Cuenta</th>
+            <th scope="col">Titular</th>
+            <th scope="col">Tipo</th>
+            <th scope="col">Saldo</th>
+            <th scope="col">Moneda</th>
+            <th scope="col">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cuenta in Model.Cuentas)
+        {
+            <tr>
+                <th scope="row">@cuenta.NroCuenta</th>
+                <td>@cuenta.Nombre</td>
+                <td>@cuenta.Tipo</td>
+                <td>@cuenta.Saldo</td>
+                <td>@cuenta.Moneda</td>
+                <td>
+                    <a class="btn"
+                       asp-page="./Edit"
+                       asp-route-productId="@cuenta.NroCuenta">
+                        Editar
+                    </a>
+                    <a class="btn"
+                       asp-page="./Delete"
+                       asp-route-productId="@cuenta.NroCuenta">
+                        Elimimar
+                    </a>
+                    <a class="btn"
+                       asp-page="./Details"
+                       asp-route-productId="@cuenta.NroCuenta">
+                        Ver movimientos
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+@if (Model.Total > 1)
+{
+    <nav>
+        <ul class="pagination">
+            <li class="page-item @(Model.Pagina == 1 ? "disabled" : "")">
+                <a class="page-link" asp-page="./Index"
+                   asp-route-pagina="@(Model.Pagina - 1)"
+                   asp-route-filtro="@Model.Filtro">
+                    Anterior
+                </a>
+            </li>
+
+            @for (int i = 1; i <= Model.Total; i++)
+            {
+                <li class="page-item @(i == Model.Pagina ? "active" : "")">
+                    <a class="page-link" asp-page="./Index"
+                       asp-route-pagina="@i"
+                       asp-route-filtro="@Model.Filtro">
+                        @i
+                    </a>
+                </li>
+            }
+
+            <li class="page-item @(Model.Pagina == Model.Total ? "disabled" : "")">
+                <a class="page-link" asp-page="./Index"
+                   asp-route-pagina="@(Model.Pagina + 1)"
+                   asp-route-filtro="@Model.Filtro">
+                    Siguiente
+                </a>
+            </li>
+        </ul>
+    </nav>
+}
+
+<!-- MODAL PARA CREAR CUENTA -->
+<div class="modal fade" id="createCuentaModal" tabindex="-1" aria-labelledby="createCuentaModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="createCuentaModalLabel">
+                    <i class="fas fa-plus-circle"></i> Crear Nueva Cuenta
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="row">
+                    <form method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="form-group">
+                            <label asp-for="Cuenta.NroCuenta" class="control-label"></label>
+                            <input asp-for="Cuenta.NroCuenta" class="form-control" />
+                            <span asp-validation-for="Cuenta.NroCuenta" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Cuenta.Nombre" class="control-label"></label>
+                            <input asp-for="Cuenta.Nombre" class="form-control" />
+                            <span asp-validation-for="Cuenta.Nombre" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Cuenta.Tipo" class="control-label"></label>
+                            <select asp-for="Cuenta.Tipo" class="form-select" id="Tipo" name="Tipo" required>
+                                <option value="" disabled selected>-- Seleccione un tipo de cuenta --</option>
+                                <option value="A">Cuenta de Ahorro</option>
+                                <option value="C">Cuenta Corriente</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Cuenta.Moneda" class="control-label"></label>
+                            <select asp-for="Cuenta.Moneda" class="form-select" id="Tipo" name="Tipo" required>
+                                <option value="" disabled selected>-- Seleccione la moneda --</option>
+                                <option value="BOB">Bolivianos</option>
+                                <option value="USD">Dolares</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Cuenta.Saldo" class="control-label"></label>
+                            <input asp-for="Cuenta.Saldo" type="number" class="form-control" />
+                            <span asp-validation-for="Cuenta.Saldo" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <input type="submit" value="Create" class="btn btn-primary" />
+                        </div>
+                    </form>
+            </div>
+        </div>
+    </div>
+</div>
